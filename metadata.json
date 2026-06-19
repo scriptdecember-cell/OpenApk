@@ -1,0 +1,6 @@
+{
+  "name": "APK Editor Pro",
+  "description": "Advanced APK decompiler, editor, and signer with elegant Material 3 UI and AI analysis integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
