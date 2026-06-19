@@ -141,7 +141,7 @@ class AppSigner {
                 // 2. Generate MANIFEST.MF content
                 val manifestSb = StringBuilder()
                 manifestSb.append("Manifest-Version: 1.0\n")
-                manifestSb.append("Created-By: 1.0 (APK Editor Pro On-Device Signer)\n\n")
+                manifestSb.append("Created-By: 1.0 (OpenApk On-Device Signer)\n\n")
 
                 for ((name, digest) in manifestEntries) {
                     manifestSb.append("Name: $name\n")
@@ -159,7 +159,7 @@ class AppSigner {
                 val sfSb = StringBuilder()
                 sfSb.append("Signature-Version: 1.0\n")
                 sfSb.append("SHA-256-Digest-Manifest: ${Base64.getEncoder().encodeToString(md.digest(manifestBytes))}\n")
-                sfSb.append("Created-By: 1.0 (APK Editor Pro On-Device Signer)\n\n")
+                sfSb.append("Created-By: 1.0 (OpenApk On-Device Signer)\n\n")
 
                 for ((name, digest) in manifestEntries) {
                     val entryManifestHeader = "Name: $name\nSHA-256-Digest: $digest\n\n".toByteArray(Charsets.UTF_8)

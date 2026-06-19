@@ -59,7 +59,7 @@ fun DashboardScreen(
                             modifier = Modifier.padding(end = 8.dp)
                         )
                         Text(
-                            text = "APK EDITOR PRO",
+                            text = "OpenApk",
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.SansSerif,
                             color = MaterialTheme.colorScheme.onBackground
@@ -145,6 +145,45 @@ fun DashboardScreen(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text("Открыть APK", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
+                        }
+                    }
+                }
+
+                // Open Source philosophy & AI editing banner
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Favorite,
+                            contentDescription = "Open Source",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = "Полностью Open Source & Свободный ИИ",
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "OpenApk распространяется свободно. ИИ-ассистент в редакторе файлов позволяет полностью переписывать, оптимизировать и модернизировать декомпилированный код APK.",
+                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
+                                fontSize = 11.sp,
+                                lineHeight = 15.sp
+                            )
                         }
                     }
                 }

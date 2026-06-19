@@ -365,6 +365,12 @@ class ApkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private val _aiEditLoading = MutableStateFlow(false)
+    val aiEditLoading: StateFlow<Boolean> = _aiEditLoading.asStateFlow()
+
+    private val _aiEditError = MutableStateFlow<String?>(null)
+    val aiEditError: StateFlow<String?> = _aiEditError.asStateFlow()
+
     /**
      * AI Assistant direct custom prompts
      */
@@ -379,6 +385,39 @@ class ApkViewModel(application: Application) : AndroidViewModel(application) {
                 _aiResponse.value = "Ошибка: ${e.localizedMessage}"
             } finally {
                 _aiLoading.value = false
+            }
+        }
+    }
+
+    /**
+     * AI code generation/rewriting editor integration
+     */
+    fun editCodeWithAi(fileName: String, fileContent: String, instruction: String, onComplete: (String) -> Unit) {
+        viewModelScope.launch {
+            _aiEditLoading.value = true
+            _aiEditError.value = null
+            val systemPrompt = "You are an elite expert Android reverse engineer, system developer and programmer. Modify the following source code according to the instructions. You MUST respond with ONLY the complete modified source code. Do NOT wrap the code in markdown code blocks like ```smali, ```xml, or ```. Under no circumstances should you include any prefix, suffix, remarks, formatting, explanation, or conversational commentary. RETURN ONLY THE EXACT MODIFIED CONTENT."
+            val userPrompt = "Instructions:\n$instruction\n\nOriginal Content of $fileName:\n$fileContent"
+
+            try {
+                var response = GeminiHelper.askGemini(userPrompt, systemPrompt)
+                response = response.trim()
+                // Safely clean any accidental markdown wrapper returned by Gemini
+                if (response.startsWith("```")) {
+                    val lines = response.lines()
+                    if (lines.size >= 2) {
+                        var middleLines = lines.drop(1)
+                        if (lines.last() == "```") {
+                            middleLines = middleLines.dropLast(1)
+                        }
+                        response = middleLines.joinToString("\n")
+                    }
+                }
+                onComplete(response)
+            } catch (e: Exception) {
+                _aiEditError.value = "Ошибка авто-редактирования: ${e.localizedMessage}"
+            } finally {
+                _aiEditLoading.value = false
             }
         }
     }
